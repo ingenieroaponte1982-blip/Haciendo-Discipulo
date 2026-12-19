@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haciendo Discípulos para el Reino con Excelencia</title>
+    <style>
+        :root {
+            --color-marino: #132238;
+            --color-marino-claro: #1e3557;
+            --color-dorado: #d4af37;
+            --color-dorado-claro: #f1dca7;
+            --color-fondo: #f8fafc;
+            --color-tarjeta: #ffffff;
+            --color-texto: #1e293b;
+            --color-borde: #cbd5e1;
+            --color-exito: #15803d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.6;
+        }
+
+        #portada-apertura {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, #1c3152 0%, var(--color-marino) 75%);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            color: #ffffff;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+        }
+
+        #portada-apertura.oculta {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .circulo-emblema-portada {
+            width: 230px;
+            height: 230px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid var(--color-dorado);
+            box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45);
+            background-color: var(--color-marino);
+            margin-bottom: 1.4rem;
+        }
+
+        .circulo-emblema-portada img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .btn-dorado {
+            background-color: var(--color-dorado);
+            color: var(--color-marino);
+            padding: 0.85rem 2rem;
+            border-radius: 6px;
+            font-weight: 800;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+
+        header {
+            background-color: var(--color-tarjeta);
+            border-bottom: 3px solid var(--color-dorado);
+            padding: 0.9rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+        }
+
+        .logo-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--color-marino);
+        }
+
+        .logo-header img {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--color-dorado);
+        }
+
+        nav a {
+            margin-left: 1.5rem;
+            text-decoration: none;
+            color: var(--color-texto);
+            font-weight: 600;
+        }
+
+        nav a:hover {
+            color: var(--color-marino);
+            border-bottom: 2px solid var(--color-dorado);
+        }
+
+        .hero {
+            background-color: var(--color-tarjeta);
+            border-bottom: 2px solid var(--color-borde);
+            padding: 3.5rem 8%;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 3rem;
+        }
+
+        .hero-imagen {
+            flex: 0 1 310px;
+            text-align: center;
+        }
+
+        .hero-imagen img {
+            width: 100%;
+            max-width: 300px;
+            border-radius: 50%;
+            box-shadow: 0 10px 25px rgba(19, 34, 56, 0.25);
+            border: 4px solid var(--color-dorado);
+        }
+
+        .hero-texto {
+            flex: 1 1 420px;
+            max-width: 600px;
+        }
+
+        .versiculo-badge {
+            display: inline-block;
+            background-color: #fef3c7;
+            color: #92400e;
+            font-weight: 700;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-bottom: 0.8rem;
+            border: 1px solid var(--color-dorado);
+        }
+
+        .hero-texto h1 {
+            font-size: 2.25rem;
+            color: var(--color-marino);
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .hero-texto p {
+            font-size: 1.08rem;
+            color: #475569;
+            margin-bottom: 1.6rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--color-marino);
+            color: var(--color-dorado-claro);
+            padding: 0.8rem 1.6rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            border: 1px solid var(--color-dorado);
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .btn:hover {
+            background-color: var(--color-marino-claro);
+            color: #ffffff;
+        }
+
+        .btn-secundario {
+            background-color: #ffffff;
+            color: var(--color-marino);
+            border: 1px solid var(--color-marino);
+        }
+
+        section {
+            padding: 3.5rem 8%;
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--color-marino);
+            font-size: 1.85rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .progreso-box {
+            max-width: 680px;
+            margin: 0 auto 2rem auto;
+            background: var(--color-tarjeta);
+            border: 1px solid var(--color-borde);
+            border-radius: 8px;
+            padding: 1rem 1.4rem;
+        }
+
+        .progreso-barra {
+            width: 100%;
+            height: 12px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+
+        .progreso-relleno {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--color-marino), var(--color-dorado));
+            transition: width 0.3s ease;
+        }
+
+        .grid-modulos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .tarjeta {
+            background-color: var(--color-tarjeta);
+            border: 1px solid var(--color-borde);
+            border-top: 4px solid var(--color-dorado);
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .tarjeta h3 {
+            color: var(--color-marino);
+            margin-bottom: 0.5rem;
+        }
+
+        .tarjeta p {
+            margin-bottom: 1.2rem;
+            font-size: 0.95rem;
+            color: #475569;
+        }
+
+        #visor-leccion {
+            display: none;
+            background-color: var(--color-tarjeta);
+            border: 2px solid var(--color-marino);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        .lista-lecciones {
+            list-style: none;
+            margin: 1rem 0 1.5rem 0;
+        }
+
+        .lista-lecciones li {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            padding: 0.7rem;
+            border: 1px solid var(--color-borde);
+            border-radius: 6px;
+            margin-bottom: 0.6rem;
+            background: #f8fafc;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 90px;
+            padding: 0.75rem;
+            border: 1px solid var(--color-borde);
+            border-radius: 6px;
+            margin-top: 0.4rem;
+        }
+
+        .contenedor-form {
+            max-width: 550px;
+            margin: 0 auto;
+            background-color: var(--color-tarjeta);
+            padding: 2rem;
+            border-radius: 8px;
+            border: 1px solid var(--color-borde);
+        }
+
+        .campo {
+            margin-bottom: 1.2rem;
+        }
+
+        .campo label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+        }
+
+        .campo input, .campo select {
+            width: 100%;
+            padding: 0.7rem;
+            border: 1px solid var(--color-borde);
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .panel-inscritos {
+            max-width: 720px;
+            margin: 1.8rem auto 0 auto;
+            background: var(--color-tarjeta);
+            border: 1px solid var(--color-borde);
+            border-radius: 8px;
+            padding: 1.2rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+
+        th, td {
+            border: 1px solid var(--color-borde);
+            padding: 0.6rem;
+            text-align: left;
+        }
+
+        th {
+            background: var(--color-marino);
+            color: var(--color-dorado-claro);
+        }
+
+        footer {
+            background-color: var(--color-marino);
+            color: var(--color-dorado-claro);
+            border-top: 3px solid var(--color-dorado);
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="portada-apertura" role="dialog" aria-label="Portada Discipulado Mateo 28:19">
+        <div class="circulo-emblema-portada">
+            <img src="logo.png.jpg" alt="Discipulado Mateo 28:19 - Haciendo Discípulos">
+        </div>
+        <h2 style="color: var(--color-dorado-claro); margin-bottom: 0.3rem;">Haciendo Discípulos para el Reino con Excelencia</h2>
+        <p style="color: #e2e8f0;">Ministerio Bajo la Gloria de Dios • Mateo 28:19</p>
+        <button type="button" class="btn-dorado" onclick="cerrarPortada()">Entrar a la Plataforma</button>
+    </div>
+
+    <header>
+        <div class="logo-header">
+            <img src="logo.png.jpg" alt="Logo Haciendo Discípulos">
+            <span>Haciendo Discípulos para el Reino con Excelencia</span>
+        </div>
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#modulos">Módulos</a>
+            <a href="#recursos">Recursos</a>
+            <a href="#inscripcion">Inscripción</a>
+        </nav>
+    </header>
+
+    <div id="inicio" class="hero">
+        <div class="hero-imagen">
+            <img src="logo.png.jpg" alt="Emblema Haciendo Discípulos - Mateo 28:19">
+        </div>
+        <div class="hero-texto">
+            <span class="versiculo-badge">Mateo 28:19 • Ministerio Bajo la Gloria de Dios</span>
+            <h1>Haciendo Discípulos para el Reino con Excelencia</h1>
+            <p>Plataforma de formación bíblica estructurada, acompañamiento espiritual y herramientas prácticas para el crecimiento integral de cada creyente.</p>
+            <a href="#modulos" class="btn">Comenzar Ruta de Estudio</a>
+        </div>
+    </div>
+
+    <section id="modulos">
+        <h2>Ruta de Formación y Discipulado</h2>
+
+        <div class="progreso-box">
+            <div style="display:flex; justify-content:space-between; font-weight:700; color:var(--color-marino);">
+                <span>Avance de Lecciones</span>
+                <span id="texto-avance">0%</span>
+            </div>
+            <div class="progreso-barra">
+                <div id="barra-avance" class="progreso-relleno"></div>
+            </div>
+        </div>
+
+        <div class="grid-modulos">
+            <div class="tarjeta">
+                <h3>Nivel 1: Fundamentos</h3>
+                <p>Bases esenciales de la fe, identidad en Cristo, oración y estudio diario de la Palabra.</p>
+                <button class="btn" onclick="abrirModulo('nivel1')">Ver Lecciones</button>
+            </div>
+
+            <div class="tarjeta">
+                <h3>Nivel 2: Crecimiento y Carácter</h3>
+                <p>Desarrollo de madurez espiritual, frutos del Espíritu y vida en comunidad.</p>
+                <button class="btn" onclick="abrirModulo('nivel2')">Ver Lecciones</button>
+            </div>
+
+            <div class="tarjeta">
+                <h3>Nivel 3: Servicio con Excelencia</h3>
+                <p>Descubrimiento de dones, liderazgo servicial y multiplicación de discípulos.</p>
+                <button class="btn" onclick="abrirModulo('nivel3')">Ver Lecciones</button>
+            </div>
+        </div>
+
+        <div id="visor-leccion">
+            <h3 id="titulo-visor" style="color: var(--color-marino);"></h3>
+            <ul id="lista-lecciones" class="lista-lecciones"></ul>
+            <label for="notas-modulo" style="font-weight:700; color:var(--color-marino);">Notas de Estudio del Nivel:</label>
+            <textarea id="notas-modulo" placeholder="Escribe tus apuntes o preguntas de la sesión..."></textarea>
+            <div style="margin-top:0.8rem; display:flex; gap:0.8rem; flex-wrap:wrap; align-items:center;">
+                <button class="btn" onclick="guardarNotas()">Guardar Notas</button>
+                <button class="btn btn-secundario" onclick="cerrarModulo()">Cerrar Lección</button>
+                <span id="aviso-notas" style="color:var(--color-exito); font-weight:700;"></span>
+            </div>
+        </div>
+    </section>
+
+    <section id="recursos" style="background-color: #ffffff; border-top: 1px solid var(--color-borde); border-bottom: 1px solid var(--color-borde);">
+        <h2>Material de Apoyo y Guías</h2>
+        <div class="grid-modulos">
+            <div class="tarjeta">
+                <h3>Manual del Discípulo (PDF / Word)</h3>
+                <p>Carpeta oficial en Google Drive administrada exclusivamente por el ministerio.</p>
+                <a href="PEGA_AQUI_TU_ENLACE_DE_DRIVE_MANUAL" target="_blank" rel="noopener noreferrer" class="btn">Abrir Carpeta / Manual</a>
+            </div>
+            <div class="tarjeta">
+                <h3>Materiales por Nivel (Drive)</h3>
+                <p>Documentos, hojas de trabajo e imágenes de apoyo revisados antes de publicarse.</p>
+                <a href="PEGA_AQUI_TU_ENLACE_DE_DRIVE_NIVELES" target="_blank" rel="noopener noreferrer" class="btn btn-secundario">Ver Materiales</a>
+            </div>
+            <div class="tarjeta">
+                <h3>Plan de Lectura Anual</h3>
+                <p>Cronograma estructurado para completar la lectura bíblica paso a paso.</p>
+                <button class="btn btn-secundario" onclick="alternarPlanLectura()">Ver Guía de Lectura</button>
+            </div>
+        </div>
+
+        <div id="plan-lectura-detalle" style="display:none; max-width:720px; margin:1.5rem auto 0 auto; background:#f8fafc; padding:1.2rem; border-radius:8px; border:1px solid var(--color-borde);">
+            <strong style="color:var(--color-marino);">Ritmo Sugerido:</strong> Lee 1 capítulo diario de los Evangelios y Hechos, anota un versículo clave y aplica una acción concreta para el día.
+        </div>
+
+        <div style="max-width:780px; margin:1.5rem auto 0 auto; background:#f8fafc; border-left:4px solid var(--color-dorado); padding:1rem 1.2rem; border-radius:6px; font-size:0.92rem; color:#475569;">
+            <strong style="color:var(--color-marino);">Administración segura:</strong> La carga de archivos desde la web pública está desactivada para proteger el contenido. Para subir o actualizar PDF, Word o imágenes, entra a tu cuenta de Google Drive y reemplaza o agrega archivos en las carpetas enlazadas.
+        </div>
+    </section>
+
+    <section id="inscripcion">
+        <h2>Inscripción al Discipulado</h2>
+        <div class="contenedor-form">
+            <form id="form-registro" onsubmit="registrarDiscipulo(event)">
+                <div class="campo">
+                    <label for="nombre">Nombre Completo:</label>
+                    <input type="text" id="nombre" required placeholder="Ej. Juan Pérez">
+                </div>
+                <div class="campo">
+                    <label for="contacto">Teléfono / WhatsApp o Correo:</label>
+                    <input type="text" id="contacto" required placeholder="Ej. 809-000-0000">
+                </div>
+                <div class="campo">
+                    <label for="nivel">Nivel de Interés:</label>
+                    <select id="nivel">
+                        <option value="Nivel 1: Fundamentos">Nivel 1: Fundamentos</option>
+                        <option value="Nivel 2: Crecimiento y Carácter">Nivel 2: Crecimiento y Carácter</option>
+                        <option value="Nivel 3: Servicio con Excelencia">Nivel 3: Servicio con Excelencia</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Enviar Solicitud</button>
+            </form>
+            <p id="mensaje-confirmacion" style="margin-top: 1rem; font-weight: bold; color: var(--color-exito); display: none;"></p>
+        </div>
+
+        <div class="panel-inscritos">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.8rem;">
+                <strong style="color:var(--color-marino);">Inscritos Guardados (<span id="total-inscritos">0</span>)</strong>
+                <div style="display:flex; gap:0.5rem;">
+                    <button class="btn btn-secundario" style="padding:0.45rem 0.9rem; font-size:0.85rem;" onclick="alternarListaInscritos()">Ver / Ocultar Lista</button>
+                    <button class="btn" style="padding:0.45rem 0.9rem; font-size:0.85rem;" onclick="descargarCSV()">Exportar CSV</button>
+                </div>
+            </div>
+            <div id="caja-tabla-inscritos" style="display:none; overflow-x:auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Nombre</th>
+                            <th>Contacto</th>
+                            <th>Nivel</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cuerpo-tabla-inscritos"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Haciendo Discípulos para el Reino con Excelencia • Ministerio Bajo la Gloria de Dios.</p>
+    </footer>
+
+    <script>
+        const modulos = {
+            nivel1: {
+                titulo: "Nivel 1: Fundamentos",
+                lecciones: [
+                    "1. Nueva vida y Salvación en Cristo",
+                    "2. La Oración y comunión diaria con Dios",
+                    "3. Estudio bíblico práctico",
+                    "4. Bautismo y vida en la iglesia local"
+                ]
+            },
+            nivel2: {
+                titulo: "Nivel 2: Crecimiento y Carácter",
+                lecciones: [
+                    "1. El fruto del Espíritu en el carácter",
+                    "2. Renovación de la mente y santidad",
+                    "3. Mayordomía del tiempo y recursos",
+                    "4. Unidad, perdón y servicio mutuo"
+                ]
+            },
+            nivel3: {
+                titulo: "Nivel 3: Servicio con Excelencia",
+                lecciones: [
+                    "1. Identificando dones y llamados",
+                    "2. Liderazgo de servicio",
+                    "3. Compartir el evangelio con claridad",
+                    "4. Acompañar y multiplicar discípulos"
+                ]
+            }
+        };
+
+        let claveActual = null;
+        let avanceGuardado = JSON.parse(localStorage.getItem('hd_avance')) || {};
+        let notasGuardadas = JSON.parse(localStorage.getItem('hd_notas')) || {};
+        let listaInscritos = JSON.parse(localStorage.getItem('hd_inscritos')) || [];
+
+        function cerrarPortada() {
+            document.getElementById('portada-apertura').classList.add('oculta');
+        }
+
+        function actualizarAvance() {
+            let total = 0;
+            let hechas = 0;
+            for (const k in modulos) {
+                modulos[k].lecciones.forEach((_, i) => {
+                    total++;
+                    if (avanceGuardado[`${k}_${i}`]) hechas++;
+                });
+            }
+            const pct = total ? Math.round((hechas / total) * 100) : 0;
+            document.getElementById('barra-avance').style.width = pct + '%';
+            document.getElementById('texto-avance').innerText = `${pct}% (${hechas}/${total})`;
+        }
+
+        function abrirModulo(clave) {
+            claveActual = clave;
+            const mod = modulos[clave];
+            document.getElementById('titulo-visor').innerText = mod.titulo;
+            const ul = document.getElementById('lista-lecciones');
+            ul.innerHTML = '';
+
+            mod.lecciones.forEach((nombreLec, idx) => {
+                const id = `${clave}_${idx}`;
+                const checked = !!avanceGuardado[id];
+                const li = document.createElement('li');
+                li.innerHTML = `<input type="checkbox" id="${id}" ${checked ? 'checked' : ''} onchange="marcarLeccion('${id}', this.checked)">
+                                <label for="${id}" style="cursor:pointer; flex:1;">${nombreLec}</label>`;
+                ul.appendChild(li);
+            });
+
+            document.getElementById('notas-modulo').value = notasGuardadas[clave] || '';
+            document.getElementById('aviso-notas').innerText = '';
+            const visor = document.getElementById('visor-leccion');
+            visor.style.display = 'block';
+            visor.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function marcarLeccion(id, estado) {
+            avanceGuardado[id] = estado;
+            localStorage.setItem('hd_avance', JSON.stringify(avanceGuardado));
+            actualizarAvance();
+        }
+
+        function guardarNotas() {
+            if (!claveActual) return;
+            notasGuardadas[claveActual] = document.getElementById('notas-modulo').value;
+            localStorage.setItem('hd_notas', JSON.stringify(notasGuardadas));
+            document.getElementById('aviso-notas').innerText = 'Notas guardadas.';
+        }
+
+        function cerrarModulo() {
+            document.getElementById('visor-leccion').style.display = 'none';
+        }
+
+        function alternarPlanLectura() {
+            const box = document.getElementById('plan-lectura-detalle');
+            box.style.display = box.style.display === 'none' ? 'block' : 'none';
+        }
+
+        function registrarDiscipulo(event) {
+            event.preventDefault();
+            const nombre = document.getElementById('nombre').value.trim();
+            const contacto = document.getElementById('contacto').value.trim();
+            const nivel = document.getElementById('nivel').value;
+            const fecha = new Date().toLocaleDateString();
+
+            listaInscritos.push({ fecha, nombre, contacto, nivel });
+            localStorage.setItem('hd_inscritos', JSON.stringify(listaInscritos));
+
+            const msg = document.getElementById('mensaje-confirmacion');
+            msg.innerText = `¡Gracias, ${nombre}! Tu solicitud para ${nivel} ha sido registrada.`;
+            msg.style.display = 'block';
+            document.getElementById('form-registro').reset();
+            pintarInscritos();
+        }
+
+        function pintarInscritos() {
+            document.getElementById('total-inscritos').innerText = listaInscritos.length;
+            const tbody = document.getElementById('cuerpo-tabla-inscritos');
+            tbody.innerHTML = '';
+            if (listaInscritos.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;">Sin registros aún.</td></tr>';
+                return;
+            }
+            listaInscritos.forEach(item => {
+                tbody.innerHTML += `<tr><td>${item.fecha}</td><td>${item.nombre}</td><td>${item.contacto}</td><td>${item.nivel}</td></tr>`;
+            });
+        }
+
+        function alternarListaInscritos() {
+            const box = document.getElementById('caja-tabla-inscritos');
+            box.style.display = box.style.display === 'none' ? 'block' : 'none';
+        }
+
+        function descargarCSV() {
+            if (listaInscritos.length === 0) return;
+            let csv = 'Fecha,Nombre,Contacto,Nivel\n';
+            listaInscritos.forEach(r => {
+                csv += `"${r.fecha}","${r.nombre}","${r.contacto}","${r.nivel}"\n`;
+            });
+            const blob = new Blob(["\uFEFF" + csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'inscritos_discipulado.csv';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        actualizarAvance();
+        pintarInscritos();
+    </script>
+</body>
+</html>
